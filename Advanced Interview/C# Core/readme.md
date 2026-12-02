@@ -174,7 +174,26 @@ public class Derived : BaseClass
 ## 7. Quick Summary
 
 > **`public`** = everyone. **`private`** = me only. **`protected`** = me + my children. **`internal`** = my family (assembly). **`protected internal`** = children OR family. **`private protected`** = children IN my family.
+2. • Which access modifiers can be applied to a class?
+For a **class**, the access modifiers you can apply depend on whether it is a **top-level class** or a **nested class**.
 
+### Top-Level Classes (Declared directly in a namespace)
+A top-level class can only use one of two access modifiers:
+*   **`public`**: The class is accessible from any other code in the same assembly or any other assembly that references it.
+*   **`internal`**: The class is accessible only by code within the same assembly (project). **This is the default** if you do not specify any modifier .
+
+### Nested Classes (Declared inside another class or struct)
+A class that is nested inside another type is treated as a member, so it can use all the standard member access modifiers:
+*   `public`
+*   `private` (default for nested types)
+*   `protected`
+*   `internal`
+*   `protected internal`
+*   `private protected` 
+
+> **Note**: A common restriction is that a derived class cannot have greater accessibility than its base class. For example, you cannot declare a `public` class that inherits from an `internal` class .
+
+---
 The last two are the tricky ones:
 - **`protected internal`** = **OR** (wider)
 - **`private protected`** = **AND** (narrower, C# 7.2+)
